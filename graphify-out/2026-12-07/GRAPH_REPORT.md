@@ -1,51 +1,51 @@
 # Graph Report - action-plan-management  (2026-12-07)
 
 ## Corpus Check
-- 179 files · ~293,082 words
+- 179 files · ~306,761 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: (none) 3, .log 1, .ico 1)
 
 ## Summary
-- 1267 nodes · 3708 edges · 65 communities (59 shown, 6 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 165 edges (avg confidence: 0.84)
+- 1288 nodes · 3746 edges · 67 communities (62 shown, 5 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 168 edges (avg confidence: 0.84)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `cafda9ac`
+- Built from commit: `a8a6e3b1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - .ensureSchema
-- notes.ts
+- postgres.ts
 - googleDriveClient
-- main.tsx
+- connected-dashboard-workspace.tsx
 - currentActor
-- application/leader-reviews.ts
-- divisions.ts
+- ports.ts
+- fixture.ts
 - connected-monitoring-workspace.tsx
 - connected-user-management-workspace.tsx
-- PageHeading
-- container.ts
-- AppError
-- api-error.ts
+- workspace-ui.tsx
+- division-api.test.ts
+- use-cases.ts
+- next
 - icons.tsx
-- feedback.tsx
+- DialogFrame
 - collaborative-note-editor.tsx
 - Design System: Action Plan Management System
-- ports.ts
+- AppError
 - dependencies
 - users/[userId]/route.ts
 - compilerOptions
 - connected-weekly-plan-workspace.tsx
 - Users
 - System Architecture — Action Plan Management System
-- server.mjs
-- schemas.ts
+- notes-websocket-bridge.test.ts
+- container.ts
 - devDependencies
 - leader-review-workspace.tsx
 - 2026-11-18T09-30-31Z__ponents-connected-dashboard-workspace-tsx-88280951.md
-- next
+- requireAdmin
 - Product Requirements Document — Action Plan Management System
 - scripts
 - AGENTS.md
@@ -54,20 +54,20 @@
 - PROJECT_BRIEF.md
 - Setup Action Plan Management
 - connected-action-plan-workspace.tsx
-- migrate-action-plan-records.mjs
-- auth.ts
+- main.tsx
+- divisions.ts
 - Tech Stack — Action Plan Management System
 - Glossary
-- models.ts
+- schemas.ts
 - next-auth.d.ts
 - Penerapan multi-divisi
-- Division extension documentation check
+- migrate-action-plan-records.mjs
 - finish-review.md
 - Monitoring anggota
-- pg
+- server.mjs
 - Multi-division gap closure — 18 November 2026
 - Dashboard Tim
-- lucide-react
+- notes.test.ts
 - package.json
 - multi-division-brief.md
 - divisions/verification.md
@@ -76,16 +76,18 @@
 - { GET, POST }
 - repositories.ts
 - leader-review-sheets.test.ts
-- access.ts
+- models.ts
 - (dashboard)/layout.tsx
-- GoogleSheetsUserRepository
 - division-sheets.test.ts
+- approvals.ts
+- GoogleSheetsActionPlanRepository
+- feedback.tsx
 
 ## God Nodes (most connected - your core abstractions)
 1. `currentActor()` - 109 edges
 2. `AppError` - 95 edges
 3. `apiError()` - 79 edges
-4. `next` - 55 edges
+4. `next` - 54 edges
 5. `requireAdmin()` - 33 edges
 6. `vitest` - 27 edges
 7. `users` - 27 edges
@@ -108,95 +110,95 @@
 ## Import Cycles
 - None detected.
 
-## Communities (65 total, 6 thin omitted)
+## Communities (67 total, 5 thin omitted)
 
 ### Community 0 - ".ensureSchema"
-Cohesion: 0.17
-Nodes (8): ensureHeaders(), GoogleSheetsActionPlanRepository, GoogleSheetsStatusRepository, GoogleSheetsWeeklyPlanRepository, migrateLegacyPlanRecords(), rangeSheetName(), rows(), weeklyRange()
+Cohesion: 0.23
+Nodes (6): deleteRow(), GoogleSheetsStatusRepository, GoogleSheetsWeeklyPlanRepository, rows(), weeklyPlanFrom(), weeklyRange()
 
-### Community 1 - "notes.ts"
-Cohesion: 0.07
-Nodes (44): requireActiveActor(), assertCanAccessNote(), createNote(), createNoteWorkspace(), deleteNote(), deleteNoteImage(), deleteNoteWorkspace(), inviteNoteWorkspaceMember() (+36 more)
+### Community 1 - "postgres.ts"
+Cohesion: 0.14
+Nodes (14): CollaborativeNote, NoteImage, databaseUrl(), iso(), loadNoteDocument(), memberFrom(), noteFrom(), noteImageFrom() (+6 more)
 
 ### Community 2 - "googleDriveClient"
-Cohesion: 0.13
-Nodes (13): ref_node_stream, NoteImageStorage, ActionPlanAttachment, driveQueryValue(), GoogleDriveAttachmentStorage, safeFileName(), safeFolderName(), driveQueryValue() (+5 more)
+Cohesion: 0.11
+Nodes (14): ref_node_stream, AttachmentStorage, NoteImageStorage, ActionPlanAttachment, driveQueryValue(), GoogleDriveAttachmentStorage, safeFileName(), safeFolderName() (+6 more)
 
-### Community 3 - "main.tsx"
-Cohesion: 0.05
-Nodes (48): port, @playwright/test, DashboardLoading(), calendarDates(), DashboardPlan, DashboardSummary, summarizeDashboard(), UserSummary (+40 more)
+### Community 3 - "connected-dashboard-workspace.tsx"
+Cohesion: 0.17
+Nodes (19): ConnectedDashboardWorkspace(), applyPeriod(), refresh(), selectPeriod(), DailyTrend(), DashboardData, dashboardRecordId(), DateField() (+11 more)
 
 ### Community 4 - "currentActor"
 Cohesion: 0.11
-Nodes (38): POST(), DELETE(), GET(), acceptedTypes, POST(), DELETE(), PATCH(), PATCH() (+30 more)
+Nodes (29): DELETE(), GET(), acceptedTypes, POST(), GET(), POST(), GET(), GET() (+21 more)
 
-### Community 5 - "application/leader-reviews.ts"
+### Community 5 - "ports.ts"
 Cohesion: 0.12
-Nodes (27): byName(), createLeaderReviewSession(), findSession(), latestReviews(), leaderReviewForm(), LeaderReviewInput, leaderReviewResults(), LeaderReviewSessionInput (+19 more)
+Nodes (28): byName(), createLeaderReviewSession(), findSession(), latestReviews(), leaderReviewForm(), LeaderReviewInput, leaderReviewResults(), LeaderReviewSessionInput (+20 more)
 
-### Community 6 - "divisions.ts"
-Cohesion: 0.19
-Nodes (14): accessWrite, activeAdmin(), deleteManagedUser(), DivisionInput, ManagedUserInput, saveDivision(), saveManagedUser(), serializeAccessWrite() (+6 more)
+### Community 6 - "fixture.ts"
+Cohesion: 0.15
+Nodes (10): port, @playwright/test, divisionFixture, divisionUsers, dashboardFixture, names, plans, tasks (+2 more)
 
 ### Community 7 - "connected-monitoring-workspace.tsx"
-Cohesion: 0.09
-Nodes (27): SafeUser, bangkokDate(), ApprovalStatusBadge(), approvalStatusLabel(), colors, labels, ApprovalStatus(), ConnectedMonitoringWorkspace() (+19 more)
+Cohesion: 0.10
+Nodes (24): approvalState, ApprovalStatusBadge(), approvalStatusLabel(), colors, labels, approvalControl(), submitApproval(), ApprovalStatus() (+16 more)
 
 ### Community 8 - "connected-user-management-workspace.tsx"
 Cohesion: 0.13
-Nodes (19): Evidence checked, DivisionForm(), ConnectedUserManagementWorkspace(), DeleteUserDialog(), divisionManagementHref(), roleLabel(), StatusEditor(), StatusForm() (+11 more)
+Nodes (19): ActionPlanWorkspace(), ConnectedDivisionWorkspace(), save(), toggleApproval(), ConnectedUserManagementWorkspace(), DeleteUserDialog(), divisionManagementHref(), roleLabel() (+11 more)
 
-### Community 9 - "PageHeading"
-Cohesion: 0.15
-Nodes (23): react, ActionPlanWorkspace(), Field(), PlanForm(), statusOptions, ConnectedDivisionWorkspace(), save(), toggleApproval() (+15 more)
-
-### Community 10 - "container.ts"
-Cohesion: 0.15
-Nodes (25): GET(), POST(), GET(), DashboardPage(), toSafeUser(), actionPlans, approvals, divisions (+17 more)
-
-### Community 11 - "AppError"
+### Community 9 - "workspace-ui.tsx"
 Cohesion: 0.16
-Nodes (24): bcryptjs, ActionPlansPage(), HistoryPage(), WeeklyPlansPage(), requireUserWorkspace(), AppError, AttachmentStorage, StatusRepository (+16 more)
+Nodes (15): react, Field(), PlanForm(), statusOptions, ExternalLink(), AttachmentImage(), displayTimestamp(), MonitoringDetailPanel() (+7 more)
 
-### Community 12 - "api-error.ts"
+### Community 10 - "division-api.test.ts"
+Cohesion: 0.12
+Nodes (23): POST(), DELETE(), PATCH(), PATCH(), GET(), DashboardPage(), AppErrorCode, actionPlans (+15 more)
+
+### Community 11 - "use-cases.ts"
 Cohesion: 0.09
-Nodes (37): ref_node_events, GET(), runtime, DELETE(), GET(), acceptedTypes, hasImageSignature(), POST() (+29 more)
+Nodes (34): 2. Clean Architecture, Application, Domain, Presentation, bcryptjs, ActionPlansPage(), HistoryPage(), MonitoringPage() (+26 more)
+
+### Community 12 - "next"
+Cohesion: 0.11
+Nodes (33): nextConfig, next, ref_node_events, GET(), runtime, DELETE(), GET(), acceptedTypes (+25 more)
 
 ### Community 13 - "icons.tsx"
 Cohesion: 0.20
 Nodes (19): LoginPage(), AppShell(), baseNavigation, BrandLogo(), ArrowRight(), Calendar(), Chart(), CheckMark() (+11 more)
 
-### Community 14 - "feedback.tsx"
-Cohesion: 0.14
-Nodes (14): NotesPage(), CollaborativeNoteEditor(), Actor, ConnectedNotesWorkspace(), Member, Note, NotesRequestError, request() (+6 more)
+### Community 14 - "DialogFrame"
+Cohesion: 0.10
+Nodes (24): Division extension documentation check, Evidence checked, Existing drift left unchanged, Five-line system summary, Verification boundary, NotesPage(), CollaborativeNoteEditor(), DivisionForm() (+16 more)
 
 ### Community 15 - "collaborative-note-editor.tsx"
-Cohesion: 0.14
-Nodes (19): ref_tiptap_core, Actor, Collaborator, colors, endpoint(), fetchSession(), imageTypes, initials() (+11 more)
+Cohesion: 0.11
+Nodes (23): ref_tiptap_core, @tiptap/extension-collaboration, @tiptap/extension-collaboration-caret, @tiptap/react, @tiptap/starter-kit, Actor, Collaborator, colors (+15 more)
 
 ### Community 16 - "Design System: Action Plan Management System"
 Cohesion: 0.09
 Nodes (22): Buttons, Cards / Containers, Colors, Components, Design System: Action Plan Management System, Dialogs, Do:, Do's and Don'ts (+14 more)
 
-### Community 17 - "ports.ts"
-Cohesion: 0.14
-Nodes (17): requireApprovalBod(), approvalState, approvalStates(), approvalWrite, decideApproval(), latestForPlan(), listMemberApprovalStates(), serializeApprovalWrite() (+9 more)
+### Community 17 - "AppError"
+Cohesion: 0.13
+Nodes (30): assertCanReadMember(), isWorkOwner(), requireActiveActor(), requireApprovalBod(), requireMonitorActor(), resolveActor(), visibleMembers(), AppError (+22 more)
 
 ### Community 18 - "dependencies"
 Cohesion: 0.11
 Nodes (19): dependencies, bcryptjs, googleapis, @hocuspocus/extension-database, @hocuspocus/provider, @hocuspocus/server, lucide-react, next (+11 more)
 
 ### Community 19 - "users/[userId]/route.ts"
-Cohesion: 0.23
-Nodes (11): GET(), PATCH(), deleteUserInputSchema, userInputSchema, closeNoteCollaborationConnectionsForUser(), noteCollaborationConfigured(), noteCollaborationEnabled(), noteCollaborationReady() (+3 more)
+Cohesion: 0.18
+Nodes (14): GET(), DELETE(), PATCH(), deleteUserInputSchema, userInputSchema, closeNoteCollaborationConnectionsForUser(), noteCollaborationConfigured(), noteCollaborationEnabled() (+6 more)
 
 ### Community 20 - "compilerOptions"
 Cohesion: 0.11
 Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
 
 ### Community 21 - "connected-weekly-plan-workspace.tsx"
-Cohesion: 0.20
-Nodes (10): ConnectedWeeklyPlanWorkspace(), currentWeek(), displayDate(), Field(), mondayThisWeek(), WeeklyPlanEditForm(), WeeklyPlanForm(), WeeklyStats (+2 more)
+Cohesion: 0.18
+Nodes (11): bangkokDate(), ConnectedWeeklyPlanWorkspace(), currentWeek(), displayDate(), Field(), mondayThisWeek(), WeeklyPlanEditForm(), WeeklyPlanForm() (+3 more)
 
 ### Community 22 - "Users"
 Cohesion: 0.15
@@ -206,29 +208,29 @@ Nodes (17): 10. Konsekuensi Google Sheets sebagai database, 11. Divisi dan kompa
 Cohesion: 0.13
 Nodes (15): 1. Ringkasan, 3. Aturan dependensi, 4. Alur utama, 5. Security boundary, 6. Penanganan kegagalan, 7. Deployment, 8. Batasan dan evolusi, 9. Checklist operasional (+7 more)
 
-### Community 24 - "server.mjs"
-Cohesion: 0.12
-Nodes (16): @hocuspocus/extension-database, @hocuspocus/provider, @hocuspocus/server, ref_node_http, ws, yjs, app, collaboration (+8 more)
+### Community 24 - "notes-websocket-bridge.test.ts"
+Cohesion: 0.20
+Nodes (8): @hocuspocus/provider, @hocuspocus/server, ref_node_http, ws, yjs, request(), providers, providers
 
-### Community 25 - "schemas.ts"
-Cohesion: 0.12
-Nodes (21): POST(), GET(), POST(), PATCH(), actionPlanInputSchema, approvalDecisionSchema, dashboardPeriodInputSchema, leaderReviewInputSchema (+13 more)
+### Community 25 - "container.ts"
+Cohesion: 0.16
+Nodes (17): POST(), GET(), POST(), PATCH(), leaderReviewSessionInputSchema, validatedInput(), auth, handlers (+9 more)
 
 ### Community 26 - "devDependencies"
 Cohesion: 0.14
 Nodes (14): devDependencies, eslint, eslint-config-next, @playwright/test, tailwindcss, @tailwindcss/postcss, @types/node, @types/pg (+6 more)
 
 ### Community 27 - "leader-review-workspace.tsx"
-Cohesion: 0.11
-Nodes (19): LeaderReviewsPage(), DEFAULT_LEADER_REVIEW_CRITERIA, formatScore(), LeaderReviewAdminWorkspace(), save(), toggle(), LeaderReviewEmpty(), LeaderReviewFormData (+11 more)
+Cohesion: 0.09
+Nodes (25): LeaderReviewsPage(), DEFAULT_LEADER_REVIEW_CRITERIA, formatScore(), LeaderResultDetail(), LeaderReviewAdminWorkspace(), save(), toggle(), LeaderReviewEmpty() (+17 more)
 
 ### Community 28 - "2026-11-18T09-30-31Z__ponents-connected-dashboard-workspace-tsx-88280951.md"
 Cohesion: 0.15
 Nodes (12): Hal yang sudah bekerja, Isu prioritas, Kesehatan desain, Observasi kecil, P0 — Skeleton Dashboard menyerupai aplikasi yang rusak, P1 — Antrean intervensi harus berada di atas laporan deskriptif, P1 — Scope divisi di Monitoring berulang dan membebani scan, P2 — Aksi baris Monitoring perlu lebih jelas (+4 more)
 
-### Community 29 - "next"
-Cohesion: 0.15
-Nodes (11): nextConfig, next, GET(), GET(), Context, GET(), Home(), AppErrorCode (+3 more)
+### Community 29 - "requireAdmin"
+Cohesion: 0.18
+Nodes (15): PATCH(), GET(), GET(), GET(), POST(), responseError(), DivisionsPage(), UsersPage() (+7 more)
 
 ### Community 30 - "Product Requirements Document — Action Plan Management System"
 Cohesion: 0.17
@@ -247,8 +249,8 @@ Cohesion: 0.18
 Nodes (10): Capabilities and Constraints, Evidence on Hand, Operating Context, Platform, Positioning, Product, Product Principles, Product Purpose (+2 more)
 
 ### Community 34 - "replace"
-Cohesion: 0.22
-Nodes (14): required(), sheetsClient(), spreadsheetId(), append(), appendMany(), assertApprovalHeaders(), clearReadCache(), GoogleSheetsActionPlanApprovalRepository (+6 more)
+Cohesion: 0.26
+Nodes (11): required(), sheetsClient(), spreadsheetId(), append(), appendMany(), assertApprovalHeaders(), clearReadCache(), GoogleSheetsActionPlanApprovalRepository (+3 more)
 
 ### Community 35 - "PROJECT_BRIEF.md"
 Cohesion: 0.15
@@ -259,16 +261,16 @@ Cohesion: 0.20
 Nodes (10): 1. Google Sheets dan Admin awal, 2. Google Drive untuk lampiran, 3. Menjalankan lokal, 4. Deployment VPS, 5. Pemulihan gangguan umum, 6. Penerapan multi-divisi, Backup dan pemulihan Notes, Mengaktifkan Catatan Kolaboratif (+2 more)
 
 ### Community 37 - "connected-action-plan-workspace.tsx"
-Cohesion: 0.18
-Nodes (11): acceptedAttachmentTypes, ConnectedActionPlanWorkspace(), approvalControl(), submitApproval(), displayDate(), Draft, Field(), getWeekBounds() (+3 more)
+Cohesion: 0.20
+Nodes (10): acceptedAttachmentTypes, ConnectedActionPlanWorkspace(), displayDate(), Draft, Field(), getWeekBounds(), PlanForm(), View (+2 more)
 
-### Community 38 - "migrate-action-plan-records.mjs"
-Cohesion: 0.11
-Nodes (16): googleapis, ref_next_env, ref_node_crypto, sheets, spreadsheetId, timestamp, apply, headers (+8 more)
+### Community 38 - "main.tsx"
+Cohesion: 0.13
+Nodes (20): DashboardLoading(), DivisionFilter(), closedSession, emptyResults, formerLeader, largeCriteria, largeMembers, largeNames (+12 more)
 
-### Community 39 - "auth.ts"
-Cohesion: 0.40
-Nodes (4): auth, handlers, signIn, signOut
+### Community 39 - "divisions.ts"
+Cohesion: 0.13
+Nodes (23): accessWrite, activeAdmin(), deleteManagedUser(), DivisionInput, ManagedUserInput, saveDivision(), saveManagedUser(), serializeAccessWrite() (+15 more)
 
 ### Community 40 - "Tech Stack — Action Plan Management System"
 Cohesion: 0.14
@@ -278,9 +280,9 @@ Nodes (14): 1. Prinsip pemilihan, 2. Stack yang digunakan, 3. Keputusan implemen
 Cohesion: 0.20
 Nodes (9): Approval Action Plan, BOD Approver, BOD Monitor, Bukti hasil, Glossary, Lead BOD, Perlu revisi, Peserta presentasi (+1 more)
 
-### Community 42 - "models.ts"
-Cohesion: 0.12
-Nodes (16): 2. Clean Architecture, Application, Domain, Infrastructure, Presentation, WeeklyPlanRepository, AccountStatus, Actor (+8 more)
+### Community 42 - "schemas.ts"
+Cohesion: 0.14
+Nodes (14): Context, GET(), POST(), PATCH(), actionPlanInputSchema, approvalDecisionSchema, dashboardPeriodInputSchema, leaderReviewInputSchema (+6 more)
 
 ### Community 43 - "next-auth.d.ts"
 Cohesion: 0.29
@@ -290,9 +292,9 @@ Nodes (6): next-auth, JWT, next-auth, next-auth/jwt, Session, User
 Cohesion: 0.33
 Nodes (5): Batas operasi dan pemulihan, Pemeriksaan sebelum layanan dibuka, Penerapan multi-divisi, Penyiapan melalui aplikasi, Persiapan dan tinjauan
 
-### Community 45 - "Division extension documentation check"
-Cohesion: 0.40
-Nodes (4): Division extension documentation check, Existing drift left unchanged, Five-line system summary, Verification boundary
+### Community 45 - "migrate-action-plan-records.mjs"
+Cohesion: 0.11
+Nodes (16): googleapis, ref_next_env, ref_node_crypto, sheets, spreadsheetId, timestamp, apply, headers (+8 more)
 
 ### Community 46 - "finish-review.md"
 Cohesion: 0.33
@@ -302,9 +304,9 @@ Nodes (5): ceiling, fidelity, keep, material_fixes, persistence
 Cohesion: 0.40
 Nodes (4): Direction contract, Monitoring anggota, Shipped surface rules, Verification evidence
 
-### Community 48 - "pg"
-Cohesion: 0.40
-Nodes (3): pg, client, client
+### Community 48 - "server.mjs"
+Cohesion: 0.15
+Nodes (11): @hocuspocus/extension-database, pg, client, client, app, collaboration, collaborationRuntime(), handle (+3 more)
 
 ### Community 49 - "Multi-division gap closure — 18 November 2026"
 Cohesion: 0.50
@@ -314,57 +316,69 @@ Nodes (3): Limits, Multi-division gap closure — 18 November 2026, Validation
 Cohesion: 0.50
 Nodes (3): Dashboard Tim, Direction contract, Shipped outcome and proof
 
+### Community 51 - "notes.test.ts"
+Cohesion: 0.14
+Nodes (10): createNoteWorkspace(), deleteNoteImage(), listVisibleNoteWorkspaces(), uploadNoteImage(), NoteImageRepository, NoteWorkspaceRepository, NoteWorkspace, NoteWorkspaceMember (+2 more)
+
 ### Community 52 - "package.json"
-Cohesion: 0.08
-Nodes (22): eslintConfig, name, private, version, eslint, eslint-config-next, ref_node_url, react-dom (+14 more)
+Cohesion: 0.09
+Nodes (19): eslintConfig, name, private, version, eslint, eslint-config-next, lucide-react, ref_node_url (+11 more)
 
 ### Community 56 - "vitest"
-Cohesion: 0.21
-Nodes (9): ref_node_fs, ref_node_path, vitest, src_app_globals, metadata, RootLayout(), viewport, FeedbackProvider() (+1 more)
+Cohesion: 0.25
+Nodes (6): ref_node_fs, ref_node_path, vitest, metadata, viewport, appDirectory
 
 ### Community 59 - "repositories.ts"
-Cohesion: 0.09
-Nodes (23): APPROVAL_DIVISION_HEADERS, APPROVAL_HEADERS, batchReadCache, CachedBatchRead, CachedRead, dashboardPlanFrom(), DIVISION_HEADERS, LazySheet (+15 more)
+Cohesion: 0.08
+Nodes (32): APPROVAL_DIVISION_HEADERS, APPROVAL_HEADERS, batchReadCache, CachedBatchRead, CachedRead, createLazySheetIfMissing(), DIVISION_HEADERS, ensureLazySheet() (+24 more)
 
 ### Community 60 - "leader-review-sheets.test.ts"
-Cohesion: 0.13
-Nodes (14): ensureLazySheet(), GoogleSheetsLeaderReviewRepository, GoogleSheetsLeaderReviewSessionRepository, isScore(), isText(), jsonList(), lazyRange(), lazyRows() (+6 more)
+Cohesion: 0.29
+Nodes (5): google, reviewHeaders, session, sessionHeaders, sessionRow
 
-### Community 61 - "access.ts"
-Cohesion: 0.24
-Nodes (13): MonitoringPage(), assertCanReadMember(), isWorkOwner(), requireMonitorActor(), resolveActor(), visibleMembers(), loadDashboardData(), resolvePeriod() (+5 more)
+### Community 61 - "models.ts"
+Cohesion: 0.14
+Nodes (14): calendarDates(), DashboardPlan, DashboardSummary, summarizeDashboard(), UserSummary, AccountStatus, LEADER_REVIEW_MAX_SCORE, LEADER_REVIEW_MIN_REVIEWERS (+6 more)
 
 ### Community 62 - "(dashboard)/layout.tsx"
-Cohesion: 0.31
+Cohesion: 0.27
 Nodes (7): DashboardError(), DashboardLayout(), errorStatus(), publicError(), DataUnavailable(), DataUnavailableProps, hasLeaderReviewAccess()
 
-### Community 63 - "GoogleSheetsUserRepository"
-Cohesion: 0.25
-Nodes (5): deleteRow(), ensureUserDivisionHeader(), GoogleSheetsUserRepository, userFrom(), userRows()
+### Community 63 - "division-sheets.test.ts"
+Cohesion: 0.15
+Nodes (10): Infrastructure, ensureUserDivisionHeader(), GoogleSheetsUserRepository, userFrom(), userRows(), approval, division, google (+2 more)
 
-### Community 64 - "division-sheets.test.ts"
-Cohesion: 0.33
-Nodes (5): approval, division, google, legacyHeaders, legacyUser
+### Community 64 - "approvals.ts"
+Cohesion: 0.22
+Nodes (12): approvalWrite, decideApproval(), latestForPlan(), listMemberApprovalStates(), serializeApprovalWrite(), submitForApproval(), ActionPlanApprovalRepository, ActionPlanApproval (+4 more)
+
+### Community 65 - "GoogleSheetsActionPlanRepository"
+Cohesion: 0.19
+Nodes (8): dashboardPlanFrom(), ensureHeaders(), GoogleSheetsActionPlanRepository, migrateLegacyPlanRecords(), planFrom(), rangeSheetName(), readManyValues(), value()
+
+### Community 66 - "feedback.tsx"
+Cohesion: 0.24
+Nodes (8): src_app_globals, RootLayout(), Feedback, FeedbackContext, FeedbackContextValue, FeedbackProvider(), FeedbackType, styles
 
 ## Knowledge Gaps
-- **358 isolated node(s):** `eslintConfig`, `nextConfig`, `name`, `version`, `private` (+353 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 448 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **363 isolated node(s):** `eslintConfig`, `nextConfig`, `name`, `version`, `private` (+358 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 455 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Users()` connect `Users` to `AGENTS.md`, `PROJECT_BRIEF.md`, `Setup Action Plan Management`, `Tech Stack — Action Plan Management System`, `icons.tsx`, `System Architecture — Action Plan Management System`, `Product Requirements Document — Action Plan Management System`?**
-  _High betweenness centrality (0.098) - this node is a cross-community bridge._
-- **Why does `next` connect `next` to `main.tsx`, `currentActor`, `connected-monitoring-workspace.tsx`, `PageHeading`, `container.ts`, `api-error.ts`, `icons.tsx`, `users/[userId]/route.ts`, `package.json`, `connected-weekly-plan-workspace.tsx`, `server.mjs`, `schemas.ts`, `vitest`, `leader-review-workspace.tsx`, `(dashboard)/layout.tsx`?**
-  _High betweenness centrality (0.080) - this node is a cross-community bridge._
-- **Why does `AppError` connect `AppError` to `notes.ts`, `replace`, `currentActor`, `application/leader-reviews.ts`, `divisions.ts`, `migrate-action-plan-records.mjs`, `container.ts`, `api-error.ts`, `ports.ts`, `users/[userId]/route.ts`, `access.ts`, `schemas.ts`, `repositories.ts`, `leader-review-sheets.test.ts`, `next`, `(dashboard)/layout.tsx`, `GoogleSheetsUserRepository`?**
-  _High betweenness centrality (0.061) - this node is a cross-community bridge._
+  _High betweenness centrality (0.105) - this node is a cross-community bridge._
+- **Why does `next` connect `next` to `feedback.tsx`, `connected-dashboard-workspace.tsx`, `currentActor`, `workspace-ui.tsx`, `division-api.test.ts`, `schemas.ts`, `use-cases.ts`, `icons.tsx`, `server.mjs`, `users/[userId]/route.ts`, `package.json`, `models.ts`, `connected-weekly-plan-workspace.tsx`, `container.ts`, `requireAdmin`, `(dashboard)/layout.tsx`?**
+  _High betweenness centrality (0.077) - this node is a cross-community bridge._
+- **Why does `AppError` connect `AppError` to `approvals.ts`, `postgres.ts`, `replace`, `currentActor`, `ports.ts`, `divisions.ts`, `division-api.test.ts`, `use-cases.ts`, `next`, `schemas.ts`, `migrate-action-plan-records.mjs`, `users/[userId]/route.ts`, `notes.test.ts`, `container.ts`, `repositories.ts`, `requireAdmin`, `(dashboard)/layout.tsx`, `division-sheets.test.ts`?**
+  _High betweenness centrality (0.066) - this node is a cross-community bridge._
 - **Are the 4 inferred relationships involving `currentActor()` (e.g. with `Isolasi divisi` and `Otorisasi multi-divisi`) actually correct?**
   _`currentActor()` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `eslintConfig`, `nextConfig`, `name` to the rest of the system?**
-  _358 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `notes.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.06597819850831899 - nodes in this community are weakly interconnected._
+  _363 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `postgres.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.13725490196078433 - nodes in this community are weakly interconnected._
 - **Should `googleDriveClient` be split into smaller, more focused modules?**
-  _Cohesion score 0.1310344827586207 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.10756302521008404 - nodes in this community are weakly interconnected._

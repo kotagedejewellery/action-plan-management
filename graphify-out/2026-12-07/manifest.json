@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "docs/DATABASE_DESIGN.md": {
-    "mtime": 1796625510.508716,
-    "seen": 1796625530.2283869,
-    "ast_hash": "108a06191c73faea207837f9a42e578f",
+    "mtime": 1796629051.9364479,
+    "seen": 1796629070.4295619,
+    "ast_hash": "9dbaa7a7c3d4835914f9bba9a4faaaec",
     "semantic_hash": ""
   },
   "docs/PRD.md": {
@@ -270,9 +270,9 @@
     "semantic_hash": ""
   },
   "src/domain/models.ts": {
-    "mtime": 1796623549.6189952,
-    "seen": 1796625530.2281594,
-    "ast_hash": "83516226b2557437091abe5d84636d89",
+    "mtime": 1796627610.1432738,
+    "seen": 1796629070.4291825,
+    "ast_hash": "830750c093b3772dca3142fc413878cd",
     "semantic_hash": ""
   },
   "src/infrastructure/container.ts": {
@@ -288,9 +288,9 @@
     "semantic_hash": ""
   },
   "src/infrastructure/google-sheets/repositories.ts": {
-    "mtime": 1796623855.324685,
-    "seen": 1796625530.2281728,
-    "ast_hash": "bb0d23ebe4a0523ac8c9b905dbcea216",
+    "mtime": 1796627672.7469387,
+    "seen": 1796629070.4292066,
+    "ast_hash": "ebc53b0dee08f6069cc0d30d3a42eb3c",
     "semantic_hash": ""
   },
   "src/presentation/components/connected-action-plan-workspace.tsx": {
@@ -582,9 +582,9 @@
     "semantic_hash": ""
   },
   "tests/browser/main.tsx": {
-    "mtime": 1796624980.8460407,
-    "seen": 1796625530.228264,
-    "ast_hash": "da7000bdbdb605596a92ff60ea4b1f40",
+    "mtime": 1796634181.3038676,
+    "seen": 1796634683.4170294,
+    "ast_hash": "bf7d56e11341f7685d942ac01b27b5b5",
     "semantic_hash": ""
   },
   "tests/browser/vite.config.ts": {
@@ -780,128 +780,128 @@
     "semantic_hash": ""
   },
   ".impeccable/review/divisions/bod-dashboard-desktop.png": {
-    "mtime": 1796625079.53113,
-    "seen": 1796625530.2284677,
+    "mtime": 1796634450.2808466,
+    "seen": 1796634683.417424,
     "ast_hash": "1293aa883930718971f25fbeb997e83a",
     "semantic_hash": ""
   },
   ".impeccable/review/divisions/bod-dashboard-mobile.png": {
-    "mtime": 1796625085.847476,
-    "seen": 1796625530.2284706,
+    "mtime": 1796634456.183866,
+    "seen": 1796634683.417428,
     "ast_hash": "c5682e625f7a8873a9aa0af6d0e1530b",
     "semantic_hash": ""
   },
   ".impeccable/review/divisions/bod-dashboard-user-1919.png": {
-    "mtime": 1796625093.3195019,
-    "seen": 1796625530.228474,
+    "mtime": 1796634461.7911377,
+    "seen": 1796634683.417432,
     "ast_hash": "df2427605d182f26084a03959cb1d5e9",
     "semantic_hash": ""
   },
   ".impeccable/review/divisions/bod-monitoring-desktop.png": {
-    "mtime": 1796625080.6842804,
-    "seen": 1796625530.228477,
+    "mtime": 1796634451.302106,
+    "seen": 1796634683.417436,
     "ast_hash": "022369e83b53a4643613e7b7b5956819",
     "semantic_hash": ""
   },
   ".impeccable/review/divisions/bod-monitoring-mobile.png": {
-    "mtime": 1796625086.6471581,
-    "seen": 1796625530.22848,
+    "mtime": 1796634457.1859245,
+    "seen": 1796634683.4174395,
     "ast_hash": "bcc1f090cf96540151b606cc22bbf2cd",
     "semantic_hash": ""
   },
   ".impeccable/review/divisions/bod-monitoring-user-1919.png": {
-    "mtime": 1796625094.6121411,
-    "seen": 1796625530.228483,
+    "mtime": 1796634462.6576626,
+    "seen": 1796634683.4174428,
     "ast_hash": "7f5d7dd1812a37f798a72a12ac54ebf0",
     "semantic_hash": ""
   },
   ".impeccable/review/divisions/division-form-desktop.png": {
-    "mtime": 1796625082.1588347,
-    "seen": 1796625530.2284858,
+    "mtime": 1796634452.741691,
+    "seen": 1796634683.4174469,
     "ast_hash": "5380070c0ee28e32a6175e23f2bf349d",
     "semantic_hash": ""
   },
   ".impeccable/review/divisions/division-form-mobile.png": {
-    "mtime": 1796625088.7487829,
-    "seen": 1796625530.2284892,
+    "mtime": 1796634458.3621194,
+    "seen": 1796634683.4174502,
     "ast_hash": "fb7a373e339c1b042c507be39fa81242",
     "semantic_hash": ""
   },
   ".impeccable/review/divisions/division-form-user-1919.png": {
-    "mtime": 1796625096.2611866,
-    "seen": 1796625530.2284927,
+    "mtime": 1796634463.810716,
+    "seen": 1796634683.417455,
     "ast_hash": "fd17de8449d935601e4924f328644a3f",
     "semantic_hash": ""
   },
   ".impeccable/review/divisions/divisions-desktop.png": {
-    "mtime": 1796625077.378179,
-    "seen": 1796625530.2284958,
+    "mtime": 1796634448.6706462,
+    "seen": 1796634683.417459,
     "ast_hash": "890142d3ac95cda473acbc39d2fd3a2d",
     "semantic_hash": ""
   },
   ".impeccable/review/divisions/divisions-mobile.png": {
-    "mtime": 1796625084.3903584,
-    "seen": 1796625530.2284992,
+    "mtime": 1796634454.7225006,
+    "seen": 1796634683.4174623,
     "ast_hash": "86a1967dadf280519c9c2bf2840484db",
     "semantic_hash": ""
   },
   ".impeccable/review/divisions/divisions-user-1919.png": {
-    "mtime": 1796625091.2710862,
-    "seen": 1796625530.2285023,
+    "mtime": 1796634460.1315098,
+    "seen": 1796634683.417466,
     "ast_hash": "1ca5cf117c72d4a8ee3c76a26a2fed87",
     "semantic_hash": ""
   },
   ".impeccable/review/divisions/mapping-desktop.png": {
-    "mtime": 1796625083.4986184,
-    "seen": 1796625530.2285056,
+    "mtime": 1796634453.8811128,
+    "seen": 1796634683.4174695,
     "ast_hash": "546c4d198ab55af355d7fae72ef3323e",
     "semantic_hash": ""
   },
   ".impeccable/review/divisions/mapping-mobile.png": {
-    "mtime": 1796625089.9285338,
-    "seen": 1796625530.2285087,
+    "mtime": 1796634459.3714526,
+    "seen": 1796634683.4174728,
     "ast_hash": "a270577b08a0393756cb68b96ec892cb",
     "semantic_hash": ""
   },
   ".impeccable/review/divisions/mapping-user-1919.png": {
-    "mtime": 1796625098.590652,
-    "seen": 1796625530.2285123,
+    "mtime": 1796634464.8268666,
+    "seen": 1796634683.4174767,
     "ast_hash": "9ad8b577d6a6680749f836c54e42f0c9",
     "semantic_hash": ""
   },
   ".impeccable/review/divisions/unassigned-desktop.png": {
-    "mtime": 1796625081.4014616,
-    "seen": 1796625530.2285154,
+    "mtime": 1796634452.0815513,
+    "seen": 1796634683.4174802,
     "ast_hash": "7dcb94ecc2fcaf9c8a9d71956e1b7d89",
     "semantic_hash": ""
   },
   ".impeccable/review/divisions/unassigned-mobile.png": {
-    "mtime": 1796625087.4090478,
-    "seen": 1796625530.2285194,
+    "mtime": 1796634457.7433481,
+    "seen": 1796634683.4174979,
     "ast_hash": "aa913ef0c2d7389077cf0a3128f0ebdd",
     "semantic_hash": ""
   },
   ".impeccable/review/divisions/unassigned-user-1919.png": {
-    "mtime": 1796625095.443718,
-    "seen": 1796625530.2285225,
+    "mtime": 1796634463.16899,
+    "seen": 1796634683.4175022,
     "ast_hash": "cca11f5c2b9a1c531b5ce60552c15a74",
     "semantic_hash": ""
   },
   ".impeccable/review/divisions/users-desktop.png": {
-    "mtime": 1796625078.5113845,
-    "seen": 1796625530.2285254,
+    "mtime": 1796634449.443583,
+    "seen": 1796634683.4175065,
     "ast_hash": "21770326ce352138c16b92f86b068d8a",
     "semantic_hash": ""
   },
   ".impeccable/review/divisions/users-mobile.png": {
-    "mtime": 1796625085.0419674,
-    "seen": 1796625530.228528,
+    "mtime": 1796634455.4219308,
+    "seen": 1796634683.4175105,
     "ast_hash": "7aae1730c43dc69966417c91894807ef",
     "semantic_hash": ""
   },
   ".impeccable/review/divisions/users-user-1919.png": {
-    "mtime": 1796625092.257154,
-    "seen": 1796625530.2285311,
+    "mtime": 1796634460.8600821,
+    "seen": 1796634683.4175143,
     "ast_hash": "07983b86b89c4c7fcb16b1e61357bca1",
     "semantic_hash": ""
   },
@@ -936,110 +936,110 @@
     "semantic_hash": ""
   },
   ".impeccable/review/division-gaps/bod-dashboard-empty-desktop.png": {
-    "mtime": 1796625051.5455976,
-    "seen": 1796625530.2284105,
+    "mtime": 1796634422.9812841,
+    "seen": 1796634683.4173589,
     "ast_hash": "a6dd98594df3c29a533aa027f9847f59",
     "semantic_hash": ""
   },
   ".impeccable/review/division-gaps/bod-dashboard-empty-mobile.png": {
-    "mtime": 1796625054.7132306,
-    "seen": 1796625530.2284133,
+    "mtime": 1796634426.2341194,
+    "seen": 1796634683.4173625,
     "ast_hash": "d47e0ead4f0770891cc6c10c5d304d5a",
     "semantic_hash": ""
   },
   ".impeccable/review/division-gaps/bod-dashboard-empty-user-1919.png": {
-    "mtime": 1796625057.4724271,
-    "seen": 1796625530.2284167,
+    "mtime": 1796634429.4256232,
+    "seen": 1796634683.4173658,
     "ast_hash": "5aec6963e0f1a1493f168d2cbb7dc3d9",
     "semantic_hash": ""
   },
   ".impeccable/review/division-gaps/bod-monitoring-empty-desktop.png": {
-    "mtime": 1796625052.2630246,
-    "seen": 1796625530.22842,
+    "mtime": 1796634423.6199498,
+    "seen": 1796634683.4173691,
     "ast_hash": "4f7e8ebae1e14af75e3f9e30d75544c4",
     "semantic_hash": ""
   },
   ".impeccable/review/division-gaps/bod-monitoring-empty-mobile.png": {
-    "mtime": 1796625055.1430807,
-    "seen": 1796625530.2284234,
+    "mtime": 1796634426.9079638,
+    "seen": 1796634683.417374,
     "ast_hash": "cf096f198ea0b481a13119b36c260532",
     "semantic_hash": ""
   },
   ".impeccable/review/division-gaps/bod-monitoring-empty-user-1919.png": {
-    "mtime": 1796625058.5290656,
-    "seen": 1796625530.228427,
+    "mtime": 1796634430.0664098,
+    "seen": 1796634683.4173775,
     "ast_hash": "99a8f0dd346c5c2b2715e6ec51962b60",
     "semantic_hash": ""
   },
   ".impeccable/review/division-gaps/filtered-monitoring-desktop.png": {
-    "mtime": 1796625052.963937,
-    "seen": 1796625530.2284298,
+    "mtime": 1796634424.3244615,
+    "seen": 1796634683.417381,
     "ast_hash": "bdbe1b71c328bd227d7a3958d885e804",
     "semantic_hash": ""
   },
   ".impeccable/review/division-gaps/filtered-monitoring-mobile.png": {
-    "mtime": 1796625055.734773,
-    "seen": 1796625530.228433,
+    "mtime": 1796634427.5448046,
+    "seen": 1796634683.4173846,
     "ast_hash": "0e300d49237964782aee9c16d7fd5a33",
     "semantic_hash": ""
   },
   ".impeccable/review/division-gaps/filtered-monitoring-user-1919.png": {
-    "mtime": 1796625059.2262025,
-    "seen": 1796625530.2284362,
+    "mtime": 1796634430.9700465,
+    "seen": 1796634683.4173882,
     "ast_hash": "8ea0b585475e73916b398e6a892a33bc",
     "semantic_hash": ""
   },
   ".impeccable/review/division-gaps/legacy-confirm-desktop.png": {
-    "mtime": 1796625054.0756407,
-    "seen": 1796625530.2284393,
+    "mtime": 1796634425.5771453,
+    "seen": 1796634683.4173915,
     "ast_hash": "3fda4cf4164ac5c13915a4d92a2857ba",
     "semantic_hash": ""
   },
   ".impeccable/review/division-gaps/legacy-confirm-mobile.png": {
-    "mtime": 1796625056.5905507,
-    "seen": 1796625530.2284427,
+    "mtime": 1796634428.588866,
+    "seen": 1796634683.4173949,
     "ast_hash": "9febd732357f6caa8d8196596d7fdc47",
     "semantic_hash": ""
   },
   ".impeccable/review/division-gaps/legacy-confirm-user-1919.png": {
-    "mtime": 1796625060.544465,
-    "seen": 1796625530.228446,
+    "mtime": 1796634432.3764284,
+    "seen": 1796634683.417399,
     "ast_hash": "876258c901c9c1ce12700b30b76cafa8",
     "semantic_hash": ""
   },
   ".impeccable/review/division-gaps/legacy-filter-desktop.png": {
-    "mtime": 1796625053.5854888,
-    "seen": 1796625530.2284496,
+    "mtime": 1796634424.9786382,
+    "seen": 1796634683.4174023,
     "ast_hash": "68063c4f9cfadfd71e414ce60d065eb4",
     "semantic_hash": ""
   },
   ".impeccable/review/division-gaps/legacy-filter-mobile.png": {
-    "mtime": 1796625056.2485807,
-    "seen": 1796625530.2284527,
+    "mtime": 1796634428.1599157,
+    "seen": 1796634683.4174063,
     "ast_hash": "6cb4da13a8a072bbaa388b5843ad0c25",
     "semantic_hash": ""
   },
   ".impeccable/review/division-gaps/legacy-filter-user-1919.png": {
-    "mtime": 1796625059.8905525,
-    "seen": 1796625530.2284558,
+    "mtime": 1796634431.7150896,
+    "seen": 1796634683.41741,
     "ast_hash": "f1010046203ded5f85cd8f9507a223da",
     "semantic_hash": ""
   },
   ".impeccable/review/division-gaps/legacy-form-desktop.png": {
-    "mtime": 1796625053.796137,
-    "seen": 1796625530.2284584,
+    "mtime": 1796634425.3001199,
+    "seen": 1796634683.417414,
     "ast_hash": "a82d663b72ff4a95d3e14dd63466b277",
     "semantic_hash": ""
   },
   ".impeccable/review/division-gaps/legacy-form-mobile.png": {
-    "mtime": 1796625056.398397,
-    "seen": 1796625530.2284615,
+    "mtime": 1796634428.3581,
+    "seen": 1796634683.417417,
     "ast_hash": "642b2b49925f2e44e790c036e7277a6e",
     "semantic_hash": ""
   },
   ".impeccable/review/division-gaps/legacy-form-user-1919.png": {
-    "mtime": 1796625060.2105856,
-    "seen": 1796625530.2284646,
+    "mtime": 1796634432.056556,
+    "seen": 1796634683.4174204,
     "ast_hash": "d925468abe4137cd406eba2938c978cb",
     "semantic_hash": ""
   },
@@ -1404,9 +1404,9 @@
     "semantic_hash": ""
   },
   "src/app/(dashboard)/leader-reviews/page.tsx": {
-    "mtime": 1796624035.1283848,
-    "seen": 1796625530.228003,
-    "ast_hash": "d68dde718effc93dec3023ee1535a426",
+    "mtime": 1796627818.2782774,
+    "seen": 1796629070.4281564,
+    "ast_hash": "c53341e2cd6b66a98c1ff70754185c9d",
     "semantic_hash": ""
   },
   "src/app/api/leader-reviews/sessions/[sessionId]/results/route.ts": {
@@ -1434,15 +1434,15 @@
     "semantic_hash": ""
   },
   "src/application/leader-reviews.ts": {
-    "mtime": 1796623650.5933993,
-    "seen": 1796625530.2281454,
-    "ast_hash": "9e3839a480e93854b98bef81c031224a",
+    "mtime": 1796627610.1447985,
+    "seen": 1796629070.429141,
+    "ast_hash": "f86c6e3f01207e02e2242d3485f906fc",
     "semantic_hash": ""
   },
   "src/presentation/components/leader-review-workspace.tsx": {
-    "mtime": 1796627124.7739353,
-    "seen": 1796627163.316704,
-    "ast_hash": "edb0d3e941c2163a2a93f3e0234ec0ee",
+    "mtime": 1796634264.3736472,
+    "seen": 1796634683.4169369,
+    "ast_hash": "c9ebdcf66a8c9deec9fbfeba39190661",
     "semantic_hash": ""
   },
   "src/presentation/server/leader-reviews.ts": {
@@ -1452,75 +1452,105 @@
     "semantic_hash": ""
   },
   "tests/browser/leader-review-fixture.ts": {
-    "mtime": 1796624196.8559222,
-    "seen": 1796625530.2282605,
-    "ast_hash": "44abf9c974bf54b53dc570499fc54340",
+    "mtime": 1796634180.7977889,
+    "seen": 1796634683.4170206,
+    "ast_hash": "102ddfc74e2b1fa984ed6e8b95bdb4d8",
     "semantic_hash": ""
   },
   "tests/browser/leader-reviews.spec.ts": {
-    "mtime": 1796627023.6650057,
-    "seen": 1796627163.3167853,
-    "ast_hash": "546ef1887ae5e77d3e661e07d2de4ec3",
+    "mtime": 1796634201.9099627,
+    "seen": 1796634683.417025,
+    "ast_hash": "c7713d9812ace71b8b1c9f3966281c61",
     "semantic_hash": ""
   },
   "tests/unit/leader-review-api.test.ts": {
-    "mtime": 1796623757.211716,
-    "seen": 1796625530.2282977,
-    "ast_hash": "d57b7f5e1d7a97593a23e2f88f92d6db",
+    "mtime": 1796627635.767979,
+    "seen": 1796629070.429421,
+    "ast_hash": "0d94ff883960a8adf114890d49f279a6",
     "semantic_hash": ""
   },
   "tests/unit/leader-review-sheets.test.ts": {
-    "mtime": 1796623840.8709307,
-    "seen": 1796625530.2282994,
-    "ast_hash": "f97eb991ddfa0689bd8bce42c299b037",
+    "mtime": 1796627653.363657,
+    "seen": 1796629070.429425,
+    "ast_hash": "8232c4f57b40b74633eac10f58e42431",
     "semantic_hash": ""
   },
   "tests/unit/leader-reviews.test.ts": {
-    "mtime": 1796623625.7061214,
-    "seen": 1796625530.228301,
-    "ast_hash": "783480ef5a05d48872cf914688becc5d",
+    "mtime": 1796627575.4163146,
+    "seen": 1796629070.4294293,
+    "ast_hash": "094e3207480477329346b0ea990da728",
     "semantic_hash": ""
   },
   ".impeccable/review/leader-reviews/admin-create-desktop.png": {
-    "mtime": 1796627140.3285418,
-    "seen": 1796627163.3172624,
-    "ast_hash": "d91f12b6b24ac7ae20e109fee4f40ad0",
+    "mtime": 1796634473.1906211,
+    "seen": 1796634683.4175184,
+    "ast_hash": "ec97d164d5392a25e7025c9b19c830ba",
     "semantic_hash": ""
   },
   ".impeccable/review/leader-reviews/admin-desktop.png": {
-    "mtime": 1796627141.539741,
-    "seen": 1796627163.3172677,
-    "ast_hash": "0137c3bdebbde006b3b9393501c81886",
+    "mtime": 1796634474.1762507,
+    "seen": 1796634683.4175222,
+    "ast_hash": "6c1abdea6d52464d798eebbf9aadbe55",
     "semantic_hash": ""
   },
   ".impeccable/review/leader-reviews/admin-mobile.png": {
-    "mtime": 1796627141.6862223,
-    "seen": 1796627163.3172731,
-    "ast_hash": "074c0b7c384b7412d1a1246935facbe7",
+    "mtime": 1796634474.263798,
+    "seen": 1796634683.417526,
+    "ast_hash": "e2af9bd3a16832e74178de5df999c843",
     "semantic_hash": ""
   },
   ".impeccable/review/leader-reviews/bod-desktop.png": {
-    "mtime": 1796627138.250625,
-    "seen": 1796627163.317278,
-    "ast_hash": "383bdecf39c54a7c94b5ebb2c768ebf5",
+    "mtime": 1796634468.5335095,
+    "seen": 1796634683.4175339,
+    "ast_hash": "08e4abcc55377215ac09353ec28bca03",
     "semantic_hash": ""
   },
   ".impeccable/review/leader-reviews/bod-mobile.png": {
-    "mtime": 1796627138.437801,
-    "seen": 1796627163.3172817,
-    "ast_hash": "f446206a0eeb0d6935bdc9cc25313393",
+    "mtime": 1796628819.612037,
+    "seen": 1796629070.4297516,
+    "ast_hash": "79171a61c41e702575654fb52fd6d0fe",
     "semantic_hash": ""
   },
   ".impeccable/review/leader-reviews/member-desktop.png": {
-    "mtime": 1796627136.2095113,
-    "seen": 1796627163.317287,
-    "ast_hash": "8df0d8fb8867f8549aface1c20ddb5a7",
+    "mtime": 1796634466.5648983,
+    "seen": 1796634683.4175596,
+    "ast_hash": "fb76d7a9f11b963f265ebecda3a4889e",
     "semantic_hash": ""
   },
   ".impeccable/review/leader-reviews/member-mobile.png": {
-    "mtime": 1796627136.3415217,
-    "seen": 1796627163.317291,
+    "mtime": 1796634466.6688197,
+    "seen": 1796634683.4175634,
     "ast_hash": "0997f72ce0f232a338396dec46affe1b",
+    "semantic_hash": ""
+  },
+  ".impeccable/review/leader-reviews/admin-stale-desktop.png": {
+    "mtime": 1796634475.9220805,
+    "seen": 1796634683.41753,
+    "ast_hash": "2fd5e84dd21506519054be174d46c71c",
+    "semantic_hash": ""
+  },
+  ".impeccable/review/leader-reviews/bod-detail-desktop.png": {
+    "mtime": 1796634468.011366,
+    "seen": 1796634683.417539,
+    "ast_hash": "44833a28d6ec77b2a6dd3cc8948429ce",
+    "semantic_hash": ""
+  },
+  ".impeccable/review/leader-reviews/large-desktop.png": {
+    "mtime": 1796634469.8363712,
+    "seen": 1796634683.4175482,
+    "ast_hash": "1edab5036afe9f9a15281619a2efd83a",
+    "semantic_hash": ""
+  },
+  ".impeccable/review/leader-reviews/large-mobile-detail.png": {
+    "mtime": 1796634470.1508114,
+    "seen": 1796634683.4175518,
+    "ast_hash": "d7be4c66cd40079634bc0b9d014e754b",
+    "semantic_hash": ""
+  },
+  ".impeccable/review/leader-reviews/large-mobile.png": {
+    "mtime": 1796634469.973993,
+    "seen": 1796634683.417555,
+    "ast_hash": "ff32eece054792fe546e9599fc0b9f19",
     "semantic_hash": ""
   }
 }
