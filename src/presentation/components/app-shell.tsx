@@ -15,6 +15,7 @@ import {
   LogOut,
   Menu,
   Note,
+  Star,
   Users,
 } from "./icons";
 import { ConfirmDialog } from "./workspace-ui";
@@ -33,6 +34,7 @@ const baseNavigation = [
   { href: "/monitoring", label: "Monitoring", icon: Grid, roles: ["admin", "bod"] },
   { href: "/divisions", label: "Divisi", icon: Grid, roles: ["admin"] },
   { href: "/users", label: "Users", icon: Users, roles: ["admin"] },
+  { href: "/leader-reviews", label: "Penilaian Leader", icon: Star, roles: ["admin", "bod", "user"], leaderReview: true },
   { href: "/notes", label: "Catatan", icon: Note, roles: ["admin", "bod", "user"], separateBefore: true },
 ];
 
@@ -40,10 +42,12 @@ export function AppShell({
   children,
   actor,
   workspacePeriod,
+  showLeaderReview = false,
 }: {
   children: ReactNode;
   actor: Actor;
   workspacePeriod: string;
+  showLeaderReview?: boolean;
 }) {
   const pathname = usePathname();
   const { notify } = useFeedback();
@@ -53,7 +57,7 @@ export function AppShell({
   const [pendingHref, setPendingHref] = useState<string | null>(null);
   const isNavigating = pendingHref !== null && pendingHref !== pathname;
   const navigation = baseNavigation.filter((item) =>
-    item.roles.includes(actor.role),
+    item.roles.includes(actor.role) && (!item.leaderReview || showLeaderReview),
   );
   const homeHref = actor.role === "user" ? "/action-plans" : "/dashboard";
   const initials = (actor.name.trim().match(/\S+/g) ?? [actor.email])

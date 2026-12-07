@@ -92,6 +92,7 @@ test("SuperAdmin navigation keeps management routes before Catatan", async ({ pa
     "Monitoring",
     "Divisi",
     "Users",
+    "Penilaian Leader",
     "Catatan",
   ]);
 });

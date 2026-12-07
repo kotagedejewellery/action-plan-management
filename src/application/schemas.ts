@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { AppError } from "./errors";
 
 export const dashboardPeriodInputSchema = z.object({
   from: z.string().date("Isi tanggal mulai yang valid."),
@@ -70,3 +71,22 @@ export const noteWorkspaceDeleteInputSchema = z.object({ confirmationName: z.str
 export const noteInviteInputSchema = z.object({ email: z.string().trim().email("Email tidak valid.") });
 export const noteInputSchema = z.object({ title: z.string().trim().min(1, "Judul catatan wajib diisi.").max(200) });
 export const noteRenameInputSchema = noteInputSchema.extend({ titleUpdatedAt: z.string().datetime("Versi judul catatan tidak valid.") });
+
+const leaderReviewSessionFields = {
+  title: z.string().trim().min(1, "Nama sesi wajib diisi.").max(120, "Nama sesi maksimal 120 karakter."),
+  criteria: z.array(z.string().trim().min(1, "Kriteria tidak boleh kosong.").max(80, "Kriteria maksimal 80 karakter.")).min(1, "Isi minimal satu kriteria.").max(10, "Maksimal 10 kriteria."),
+  participantIds: z.array(z.string().min(1)).min(2, "Pilih minimal dua peserta."),
+};
+export const leaderReviewSessionInputSchema = z.object({ divisionId: z.string().min(1, "Pilih divisi sesi."), ...leaderReviewSessionFields });
+export const leaderReviewSessionUpdateSchema = z.object({ ...leaderReviewSessionFields, status: z.enum(["open", "closed"]) });
+export const leaderReviewInputSchema = z.object({
+  revieweeId: z.string().min(1, "Pilih peserta yang dinilai."),
+  scores: z.array(z.number().int().min(1).max(5), { error: "Isi nilai 1–5 untuk setiap kriteria." }),
+  feedback: z.string().trim().max(2_000, "Masukan maksimal 2.000 karakter.").optional(),
+});
+
+export function validatedInput<T>(schema: z.ZodType<T>, value: unknown): T {
+  const parsed = schema.safeParse(value);
+  if (!parsed.success) throw new AppError(parsed.error.issues[0]?.message ?? "Periksa kembali isian Anda.", "VALIDATION");
+  return parsed.data;
+}

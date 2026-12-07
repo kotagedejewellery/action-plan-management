@@ -39,6 +39,32 @@ export type ActionPlanApproval = {
   createdAt: string;
 };
 
+export const LEADER_REVIEW_MAX_SCORE = 5;
+// Scores and feedback stay hidden until this many colleagues reviewed a participant, so a reviewer cannot be singled out.
+export const LEADER_REVIEW_MIN_REVIEWERS = 3;
+
+export type LeaderReviewSession = {
+  id: string;
+  divisionId: string;
+  title: string;
+  criteria: string[];
+  participantIds: string[];
+  status: "open" | "closed";
+  createdBy: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type LeaderReview = {
+  id: string;
+  sessionId: string;
+  reviewerId: string;
+  revieweeId: string;
+  scores: number[];
+  feedback?: string;
+  createdAt: string;
+};
+
 export type ActionPlan = {
   id: string;
   date: string;

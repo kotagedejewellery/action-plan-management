@@ -35,6 +35,7 @@ User mengisi rencana kerja serta progres harian. Admin berpindah antar User untu
 - Setiap divisi aktif memiliki satu Lead BOD aktif dan dapat memiliki BOD Monitor tambahan. Afiliasi User tetap; pemetaan awal akun lama dilakukan SuperAdmin tanpa mengganti data pekerjaan.
 - Data Action Plan memuat tanggal, Action Plan, Status Pagi, Status Sore, Link Hasil, dan Catatan.
 - Tidak mencakup notifikasi, approval, penugasan, upload file, analitik kompleks, atau modul di luar PRD versi 1.
+- Perluasan Desember 2026: Penilaian Leader, yaitu sesi penilaian presentasi antar-anggota satu divisi (dipakai untuk Executive Team saat Raker). Hasil anonim hanya terlihat oleh SuperAdmin dan BOD divisi.
 - Arah UI: profesional, clean, fresh, sederhana, serta desktop-first.
 
 ## Evidence on Hand

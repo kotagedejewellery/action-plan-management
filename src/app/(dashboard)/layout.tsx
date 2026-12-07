@@ -4,6 +4,7 @@ import { AppError } from "@/application/errors";
 import { AppShell } from "@/presentation/components/app-shell";
 import { DataUnavailable } from "@/presentation/components/data-unavailable";
 import { currentActor } from "@/presentation/server/actor";
+import { hasLeaderReviewAccess } from "@/presentation/server/leader-reviews";
 
 export default async function DashboardLayout({ children }: { children: ReactNode }) {
   let actor;
@@ -18,5 +19,5 @@ export default async function DashboardLayout({ children }: { children: ReactNod
     year: "numeric",
     timeZone: "Asia/Bangkok",
   }).format(new Date());
-  return <AppShell actor={actor} workspacePeriod={workspacePeriod}>{children}</AppShell>;
+  return <AppShell actor={actor} workspacePeriod={workspacePeriod} showLeaderReview={await hasLeaderReviewAccess(actor)}>{children}</AppShell>;
 }

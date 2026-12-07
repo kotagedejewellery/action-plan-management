@@ -23,3 +23,11 @@ Link hasil atau lampiran yang mendukung pengajuan approval Action Plan.
 ## Perlu revisi
 
 Status approval ketika BOD menolak hasil dan memberikan alasan agar pemilik dapat memperbarui pekerjaan lalu mengajukannya kembali.
+
+## Sesi Penilaian
+
+Periode penilaian presentasi antar-leader, misalnya satu Raker, yang dibuat SuperAdmin untuk satu divisi. Sesi memuat kriteria, peserta presentasi, dan status dibuka/ditutup.
+
+## Peserta presentasi
+
+User aktif pada divisi sesi yang dinilai oleh rekan sedivisinya. Setiap User aktif di divisi tersebut menjadi penilai, kecuali untuk dirinya sendiri.

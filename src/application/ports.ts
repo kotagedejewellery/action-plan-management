@@ -1,4 +1,15 @@
-import type { ActionPlan, ActionPlanApproval, ActionPlanAttachment, ActionPlanStatus, CollaborativeNote, Division, NoteImage, NoteWorkspace, NoteWorkspaceMember, User, WeeklyPlan } from "@/domain/models";
+import type { ActionPlan, ActionPlanApproval, ActionPlanAttachment, ActionPlanStatus, CollaborativeNote, Division, LeaderReview, LeaderReviewSession, NoteImage, NoteWorkspace, NoteWorkspaceMember, User, WeeklyPlan } from "@/domain/models";
+
+export interface LeaderReviewSessionRepository {
+  list(): Promise<LeaderReviewSession[]>;
+  create(session: LeaderReviewSession): Promise<LeaderReviewSession>;
+  update(session: LeaderReviewSession): Promise<LeaderReviewSession>;
+}
+
+export interface LeaderReviewRepository {
+  list(): Promise<LeaderReview[]>;
+  create(review: LeaderReview): Promise<LeaderReview>;
+}
 
 export interface DivisionRepository {
   list(): Promise<Division[]>;

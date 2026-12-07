@@ -1,5 +1,5 @@
-import type { ActionPlanApprovalRepository, ActionPlanRepository, DivisionRepository, StatusRepository, UserRepository, WeeklyPlanRepository } from "@/application/ports";
-import type { ActionPlan, ActionPlanApproval, ActionPlanStatus, Division, User, WeeklyPlan } from "@/domain/models";
+import type { ActionPlanApprovalRepository, ActionPlanRepository, DivisionRepository, LeaderReviewRepository, LeaderReviewSessionRepository, StatusRepository, UserRepository, WeeklyPlanRepository } from "@/application/ports";
+import type { ActionPlan, ActionPlanApproval, ActionPlanStatus, Division, LeaderReview, LeaderReviewSession, User, WeeklyPlan } from "@/domain/models";
 import { AppError } from "@/application/errors";
 import { sheetsClient, spreadsheetId } from "./client";
 
@@ -22,9 +22,12 @@ const batchReadCache = new Map<string, CachedBatchRead>();
 const legacyPlanMigrations = new Map<string, Promise<void>>();
 
 // ponytail: local cache assumes one app container; use a shared cache if replicas are added.
+const missingSheetCache = new Map<string, number>();
+
 function clearReadCache() {
   readCache.clear();
   batchReadCache.clear();
+  missingSheetCache.clear();
 }
 
 function readValues(range: string): Promise<string[][]> {
@@ -347,5 +350,104 @@ export class GoogleSheetsDivisionRepository implements DivisionRepository {
     if (!row) throw new AppError("Divisi tidak ditemukan.", "NOT_FOUND");
     await replace(`Divisions!A${row.rowNumber}:H${row.rowNumber}`, [division.id, division.name, division.bodUserId ?? "", division.status, division.createdAt, division.updatedAt, String(Boolean(division.approvalRequired)), JSON.stringify(division.monitorUserIds ?? [])]);
     return division;
+  }
+}
+
+const LEADER_REVIEW_SESSIONS_SHEET = "Leader Review Sessions";
+const LEADER_REVIEW_SESSION_HEADERS = ["id", "division_id", "title", "criteria", "participant_ids", "status", "created_by", "created_at", "updated_at"];
+const LEADER_REVIEWS_SHEET = "Leader Reviews";
+const LEADER_REVIEW_HEADERS = ["id", "session_id", "reviewer_id", "reviewee_id", "scores", "feedback", "created_at"];
+
+type LazySheet = { title: string; headers: string[] };
+const lazyRange = (sheet: LazySheet, row?: number) => {
+  const lastColumn = String.fromCharCode(64 + sheet.headers.length);
+  return row ? `'${sheet.title}'!A${row}:${lastColumn}${row}` : `'${sheet.title}'!A:${lastColumn}`;
+};
+
+// Returns null when the tab does not exist yet; reading never creates or rewrites it.
+async function readLazySheet(sheet: LazySheet): Promise<string[][] | null> {
+  if ((missingSheetCache.get(sheet.title) ?? 0) > Date.now()) return null;
+  let values: string[][];
+  try { values = await readValues(lazyRange(sheet)); }
+  catch (error) {
+    const status = Number((error as { code?: number; response?: { status?: number } }).response?.status ?? (error as { code?: number }).code);
+    if (status !== 400) throw error;
+    const metadata = await sheetsClient().spreadsheets.get({ spreadsheetId: spreadsheetId(), fields: "sheets.properties" });
+    if (metadata.data.sheets?.some((item) => item.properties?.title === sheet.title)) throw error;
+    missingSheetCache.set(sheet.title, Date.now() + READ_CACHE_TTL_MS);
+    return null;
+  }
+  if (values.length && sheet.headers.some((header, index) => values[0][index] !== header)) throw new AppError(`Header ${sheet.title} tidak sesuai. Periksa sheet tanpa menghapus data existing.`, "VALIDATION");
+  return values;
+}
+
+async function lazyRows(sheet: LazySheet): Promise<Row[]> {
+  return ((await readLazySheet(sheet)) ?? []).slice(1).map((values, index) => ({ values, rowNumber: index + 2 })).filter((row) => row.values[0]);
+}
+
+const lazySheetCreation = new Map<string, Promise<void>>();
+
+// ponytail: serializes tab creation within one app container; concurrent first writes would otherwise race on addSheet.
+function ensureLazySheet(sheet: LazySheet): Promise<void> {
+  const previous = lazySheetCreation.get(sheet.title) ?? Promise.resolve();
+  const next = previous.then(() => createLazySheetIfMissing(sheet), () => createLazySheetIfMissing(sheet));
+  lazySheetCreation.set(sheet.title, next.catch(() => undefined));
+  return next;
+}
+
+async function createLazySheetIfMissing(sheet: LazySheet) {
+  const values = await readLazySheet(sheet);
+  if (values === null) {
+    await sheetsClient().spreadsheets.batchUpdate({ spreadsheetId: spreadsheetId(), requestBody: { requests: [{ addSheet: { properties: { title: sheet.title, gridProperties: { frozenRowCount: 1 } } } }] } });
+    clearReadCache();
+  }
+  if (!values?.length) await replace(lazyRange(sheet, 1), sheet.headers);
+}
+
+function jsonList<T>(value: string, valid: (item: unknown) => item is T, sheet: string): T[] {
+  try {
+    const parsed: unknown = JSON.parse(value || "[]");
+    if (Array.isArray(parsed) && parsed.every(valid)) return parsed;
+  } catch { /* fall through */ }
+  throw new AppError(`Data pada ${sheet} tidak valid. Periksa sheet tanpa menghapus data existing.`, "VALIDATION");
+}
+const isText = (item: unknown): item is string => typeof item === "string" && item.length > 0;
+const isScore = (item: unknown): item is number => Number.isInteger(item);
+
+const sessionSheet: LazySheet = { title: LEADER_REVIEW_SESSIONS_SHEET, headers: LEADER_REVIEW_SESSION_HEADERS };
+const reviewSheet: LazySheet = { title: LEADER_REVIEWS_SHEET, headers: LEADER_REVIEW_HEADERS };
+const sessionValues = (session: LeaderReviewSession) => [session.id, session.divisionId, session.title, JSON.stringify(session.criteria), JSON.stringify(session.participantIds), session.status, session.createdBy, session.createdAt, session.updatedAt];
+
+export class GoogleSheetsLeaderReviewSessionRepository implements LeaderReviewSessionRepository {
+  async list(): Promise<LeaderReviewSession[]> {
+    return (await lazyRows(sessionSheet)).map(({ values: [id, divisionId, title, criteria, participantIds, status, createdBy, createdAt, updatedAt] }) => {
+      if (status !== "open" && status !== "closed") throw new AppError(`Status pada ${LEADER_REVIEW_SESSIONS_SHEET} tidak valid.`, "VALIDATION");
+      return { id, divisionId, title, criteria: jsonList(criteria, isText, LEADER_REVIEW_SESSIONS_SHEET), participantIds: jsonList(participantIds, isText, LEADER_REVIEW_SESSIONS_SHEET), status, createdBy, createdAt, updatedAt };
+    });
+  }
+  async create(session: LeaderReviewSession) {
+    await ensureLazySheet(sessionSheet);
+    // Prepare the review tab now, so the first reviews during the event never have to create it.
+    await ensureLazySheet(reviewSheet);
+    await append(lazyRange(sessionSheet), sessionValues(session));
+    return session;
+  }
+  async update(session: LeaderReviewSession) {
+    const row = (await lazyRows(sessionSheet)).find((item) => item.values[0] === session.id);
+    if (!row) throw new AppError("Sesi penilaian tidak ditemukan.", "NOT_FOUND");
+    await replace(lazyRange(sessionSheet, row.rowNumber), sessionValues(session));
+    return session;
+  }
+}
+
+
+export class GoogleSheetsLeaderReviewRepository implements LeaderReviewRepository {
+  async list(): Promise<LeaderReview[]> {
+    return (await lazyRows(reviewSheet)).map(({ values: [id, sessionId, reviewerId, revieweeId, scores, feedback, createdAt] }) => ({ id, sessionId, reviewerId, revieweeId, scores: jsonList(scores, isScore, LEADER_REVIEWS_SHEET), feedback: feedback || undefined, createdAt }));
+  }
+  async create(review: LeaderReview) {
+    await ensureLazySheet(reviewSheet);
+    await append(lazyRange(reviewSheet), [review.id, review.sessionId, review.reviewerId, review.revieweeId, JSON.stringify(review.scores), review.feedback ?? "", review.createdAt]);
+    return review;
   }
 }

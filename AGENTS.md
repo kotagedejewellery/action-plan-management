@@ -71,6 +71,24 @@ Deploy, build, startup, CI/CD, Dockerfile, entrypoint, dan post-deploy tidak bol
 
 Kebijakan penghapusan aplikasi mengacu pada `docs/DATABASE_DESIGN.md`: Action Plan mandiri memakai soft-delete; penghapusan lampiran individual memindahkannya ke Sampah Drive; penghapusan Weekly Plan menghapus permanen rencana tersebut, Action Plan terkait, dan file lampirannya. Mengembangkan atau menguji fitur ini bukan izin untuk menjalankan penghapusan pada data nyata.
 
+## Aturan Docker
+
+Service proyek: `app` (`compose.yml`) dan `notes-db` (`compose.notes.yml`, volume persisten `notes_postgres_data`). Mesin lokal juga menjalankan container dan volume milik proyek lain.
+
+1. **Gunakan environment existing bila cukup.** Jalankan lint, typecheck, unit test, dan validasi sederhana melalui npm script proyek di environment yang sedang dipakai: host lokal secara langsung, atau service `app` (`docker compose run --rm app ...` / `exec`) bila proyek berjalan di Docker. Buat container/image temporary hanya untuk kebutuhan isolasi yang jelas.
+2. **Gunakan environment test terisolasi bila diperlukan.** Integration test, test migrasi Notes, atau operasi database disposable memakai container/test database terpisah dengan nama dan port sendiri, misalnya PostgreSQL temporary dengan `NOTES_DATABASE_URL` yang menunjuk ke sana. Test destruktif tidak pernah diarahkan ke `notes-db` maupun database development, staging, atau production.
+3. **Bersihkan resource temporary.** Container, network, image, atau volume temporary untuk testing/validasi memakai `--rm` bila memungkinkan dan dihapus setelah task selesai. Laporkan resource yang dibuat beserta pembersihannya.
+4. **Lindungi persistent data.** Selain larangan di "Perlindungan data dan penyimpanan", tanpa persetujuan eksplisit user jangan menjalankan `docker compose down -v` (termasuk dengan `-f compose.yml -f compose.notes.yml`), `docker volume rm`/`prune`, `docker system prune --volumes`, atau `pg_restore --clean` pada `notes-db`.
+5. **Jangan mengganggu service existing.** Stop, recreate, remove, atau ubah hanya container/service proyek ini yang terkait langsung dengan task; container dan volume proyek lain di mesin yang sama tidak disentuh. Perintah `up --force-recreate` milik alur deploy di `docs/SETUP.md` dan CI, bukan bagian dari validasi biasa.
+
+```text
+Command rutin           → environment/container existing
+Test terisolasi         → container test disposable
+Test DB destruktif      → test database terisolasi, bukan notes-db
+Task selesai            → bersihkan resource temporary
+Data persisten proyek   → tidak dihapus tanpa persetujuan
+```
+
 ## Validasi dan performa
 
 Uji secara proporsional terhadap risiko perubahan. Prioritaskan test untuk:

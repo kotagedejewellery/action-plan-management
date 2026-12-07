@@ -61,17 +61,24 @@ beforeEach(() => {
 });
 
 it("scopes actual dashboard JSON and weekly plans before reading other sheets, ignoring a stale admin JWT", async () => {
-  const response = await dashboard(request("dashboard"));
-  const data = await response.json();
-  expect(response.status).toBe(200);
-  expect(data.users.map((user: User) => user.id)).toEqual(["ua"]);
-  expect(data.canManageUsers).toBe(false);
-  expect(data.plans.map((plan: { id: string }) => plan.id)).toEqual(["sheet_ua"]);
-  expect(data.weeklyPlans.map((plan: { userId: string }) => plan.userId)).toEqual(["ua"]);
-  expect(JSON.stringify(data)).not.toMatch(/sheet_ub|passwordHash|bb@example/);
-  expect(actionPlans.listMany).toHaveBeenCalledTimes(1);
-  expect(actionPlans.listMany).toHaveBeenCalledWith(["sheet_ua"]);
-  expect((await dashboard(request("dashboard?divisionId=b"))).status).toBe(403);
+  // The default Dashboard period is the current Bangkok month; pin it to the fixture dates.
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-11-20T03:00:00Z"));
+  try {
+    const response = await dashboard(request("dashboard"));
+    const data = await response.json();
+    expect(response.status).toBe(200);
+    expect(data.users.map((user: User) => user.id)).toEqual(["ua"]);
+    expect(data.canManageUsers).toBe(false);
+    expect(data.plans.map((plan: { id: string }) => plan.id)).toEqual(["sheet_ua"]);
+    expect(data.weeklyPlans.map((plan: { userId: string }) => plan.userId)).toEqual(["ua"]);
+    expect(JSON.stringify(data)).not.toMatch(/sheet_ub|passwordHash|bb@example/);
+    expect(actionPlans.listMany).toHaveBeenCalledTimes(1);
+    expect(actionPlans.listMany).toHaveBeenCalledWith(["sheet_ua"]);
+    expect((await dashboard(request("dashboard?divisionId=b"))).status).toBe(403);
+  } finally {
+    vi.useRealTimers();
+  }
 });
 
 it("denies tampered member, division and attachment identifiers before work or Drive reads", async () => {
