@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { leaderResults } from "./leader-review-fixture";
 
 const shots = (name: string) => `.impeccable/review/leader-reviews/${name}.png`;
 
@@ -48,9 +49,37 @@ test("a BOD Monitor reads one results table, opens a leader's detail and sees pr
   await expect(table.getByRole("row", { name: /Bunga Lestari/ })).toContainText("Menunggu 3 penilai (2/3)");
   await expect(table.getByRole("row", { name: /Dimas Saputra/ })).toContainText("Belum dinilai");
 
+  const teamRow = table.locator("tfoot tr");
+  await expect(teamRow).toContainText("Rata-rata tim");
+  await expect(teamRow).toContainText("dari 2 leader ditampilkan");
+  await expect(teamRow).toContainText("4,28");
+  await expect(teamRow.getByRole("cell").nth(1)).toHaveText("4,75tertinggi");
+  await expect(teamRow.getByRole("cell").nth(3)).toHaveText("3,83terendah");
+  await expect(table.getByRole("row", { name: /Andi Pratama/ }).getByRole("rowheader")).toHaveText("Andi Pratama");
+
   await page.getByRole("button", { name: "Nilai tertinggi" }).click();
   await expect(table.locator("tbody tr").first()).toContainText("Citra Wulandari");
   await expect(table.locator("tbody tr").last()).toContainText("Dimas Saputra");
+  await expect(table.locator("tbody tr").nth(0).getByRole("rowheader")).toHaveText("1Citra Wulandari");
+  await expect(table.locator("tbody tr").nth(1).getByRole("rowheader")).toHaveText("2Andi Pratama");
+  await expect(table.locator("tbody tr").nth(2).getByRole("rowheader")).toContainText("Tanpa peringkat");
+
+  const fresh = { ...leaderResults, participants: leaderResults.participants.map((participant) => participant.id === "l3" ? { ...participant, reviewerCount: 1 } : participant) };
+  await page.route("**/api/leader-reviews/sessions/raker/results", (route) => route.fulfill({ json: fresh }));
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Unduh CSV" }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toBe("Penilaian Leader - Raker Desember 2026.csv");
+  const csv = (await import("node:fs")).readFileSync(await file.path(), "utf-8");
+  const lines = csv.replace(/^\uFEFF/, "").split("\r\n");
+  expect(csv.startsWith("\uFEFF")).toBe(true);
+  expect(lines[0]).toBe("Peringkat;Leader;Rata-rata;Ketepatan data;Kejelasan penyampaian;Pencapaian target;Penilai;Status;Masukan");
+  expect(lines[1]).toMatch(/^1;Citra Wulandari;4,50;5,00;4,50;4,00;3;Ditampilkan;"'=HYPERLINK/);
+  expect(csv).toContain(";Bunga Lestari;;;;;2;Menunggu 3 penilai (2/3);");
+  expect(lines.at(-1)).toBe(";Rata-rata tim;4,28;4,75;4,25;3,83;;2 leader ditampilkan;");
+  expect(csv).not.toMatch(/l\d@example|reviewerId/);
+  expect(csv).toContain(";Dimas Saputra;;;;;1;Menunggu 3 penilai (1/3);");
+  await expect(table.getByRole("row", { name: /Dimas Saputra/ })).toContainText("Menunggu 3 penilai (1/3)");
 
   await table.getByRole("row", { name: /Andi Pratama/ }).click();
   const detail = page.getByRole("dialog", { name: "Andi Pratama" });
@@ -78,6 +107,11 @@ test("a BOD Monitor reads one results table, opens a leader's detail and sees pr
   await page.route("**/api/leader-reviews/sessions/raker/results", (route) => route.fulfill({ status: 503, json: { error: "Google Sheets sedang mencapai batas permintaan." } }));
   await page.getByRole("button", { name: "Perbarui data" }).click();
   await expect(page.getByText("Hasil belum diperbarui")).toBeVisible();
+  let downloaded = false;
+  page.on("download", () => { downloaded = true; });
+  await page.getByRole("button", { name: "Unduh CSV" }).click();
+  await expect(page.getByText("CSV belum dibuat")).toBeVisible();
+  expect(downloaded).toBe(false);
   await page.screenshot({ path: shots("bod-desktop"), fullPage: true, animations: "disabled" });
 });
 
@@ -103,6 +137,8 @@ test("ten leaders with seven criteria fit one table on desktop and cards with a 
   await expect(cards).toHaveCount(10);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.screenshot({ path: shots("large-mobile"), fullPage: true, animations: "disabled" });
+  await expect(page.getByRole("region", { name: "Rata-rata tim" })).toContainText("3,95");
+  await expect(page.getByRole("region", { name: "Rata-rata tim" })).toContainText("Analisis masalahtertinggi");
   await cards.filter({ hasText: "Dewi Anggraini" }).click();
   const detail = page.getByRole("dialog", { name: "Dewi Anggraini" });
   await expect(detail).toContainText("Penguasaan Materi");
@@ -132,12 +168,22 @@ test("SuperAdmin opens a session for Executive Team with default criteria and ca
   await expect(dialog.getByRole("textbox", { name: /Kriteria penilaian/ })).toHaveValue("Ketepatan data\nAnalisis masalah\nRencana tindak lanjut\nKepemimpinan & tanggung jawab\nPenyampaian & waktu\nTanya jawab");
   await dialog.getByRole("textbox", { name: "Nama sesi" }).fill("Raker Desember 2026");
   await dialog.getByRole("checkbox", { name: "Dimas Saputra" }).uncheck();
+  await expect(dialog.getByRole("listitem").first()).toContainText("1.Andi Pratama");
+  await expect(dialog.getByRole("button", { name: "Naikkan urutan Andi Pratama" })).toBeDisabled();
+  await dialog.getByRole("button", { name: "Turunkan urutan Andi Pratama" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(dialog.getByRole("button", { name: "Turunkan urutan Andi Pratama" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(dialog.getByRole("button", { name: "Naikkan urutan Andi Pratama" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(dialog.getByRole("button", { name: "Naikkan urutan Andi Pratama" })).toBeFocused();
+  await expect(dialog.getByRole("listitem").first()).toContainText("1.Bunga Lestari");
   await page.screenshot({ path: shots("admin-create-desktop"), fullPage: true, animations: "disabled" });
   let payload: unknown;
   await page.route("**/api/leader-reviews/sessions", async (route) => { payload = route.request().postDataJSON(); await route.fulfill({ status: 400, json: { error: "Divisi ini masih memiliki sesi penilaian yang dibuka." } }); });
   await dialog.getByRole("button", { name: "Buka sesi" }).click();
   await expect(dialog.getByRole("alert")).toContainText("masih memiliki sesi");
-  expect(payload).toEqual({ divisionId: "exec", title: "Raker Desember 2026", criteria: ["Ketepatan data", "Analisis masalah", "Rencana tindak lanjut", "Kepemimpinan & tanggung jawab", "Penyampaian & waktu", "Tanya jawab"], participantIds: ["l0", "l1", "l2"] });
+  expect(payload).toEqual({ divisionId: "exec", title: "Raker Desember 2026", criteria: ["Ketepatan data", "Analisis masalah", "Rencana tindak lanjut", "Kepemimpinan & tanggung jawab", "Penyampaian & waktu", "Tanya jawab"], participantIds: ["l1", "l0", "l2"] });
 
   await page.goto("/leader-reviews");
   await page.getByRole("button", { name: "Tutup sesi" }).click();
@@ -178,4 +224,36 @@ test("SuperAdmin tells sessions apart by division in the session picker", async 
   await page.goto("/leader-reviews?state=large");
   await expect(page.getByRole("combobox", { name: "Pilih sesi penilaian" }).locator("option")).toHaveText(["Raker Desember 2026 · Executive Team · Dibuka", "Raker Juni 2026 · Executive Team · Ditutup"]);
   await expect(page.getByRole("button", { name: "Kelola Raker Desember 2026" })).toBeVisible();
+});
+
+test("a member scores a production-sized form with rubric hints, a visible save bar and an unsaved-change guard", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 787 });
+  await page.goto("/leader-reviews?actor=user&state=large");
+  const save = page.getByRole("button", { name: "Simpan penilaian" });
+  await expect(save).toBeInViewport();
+  await expect(page.getByTestId("leader-review-scored")).toHaveText("0 dari 7");
+  await expect(page.getByRole("group", { name: "Ketepatan data" })).toHaveAccessibleDescription("Angka, KPI, dan fakta jelas, konsisten, bersumber, dan dikuasai tanpa membaca slide.");
+  await expect(page.getByRole("group", { name: "Penguasaan Materi" })).toHaveAccessibleDescription("");
+  await expect(page.getByText("5 Sangat baik")).toBeVisible();
+  await page.screenshot({ path: shots("member-large-desktop"), animations: "disabled" });
+
+  await page.getByRole("group", { name: "Tanya jawab" }).getByText("4", { exact: true }).click();
+  await expect(page.getByTestId("leader-review-scored")).toHaveText("1 dari 7");
+  await expect(save).toBeInViewport();
+  expect(await page.evaluate(() => { const event = new Event("beforeunload", { cancelable: true }); window.dispatchEvent(event); return event.defaultPrevented; })).toBe(true);
+  let asked = "";
+  page.once("dialog", (dialog) => { asked = dialog.message(); void dialog.dismiss(); });
+  await page.getByRole("link", { name: "Catatan" }).click();
+  expect(asked).toContain("belum disimpan");
+  await expect(page).toHaveURL(/\/leader-reviews/);
+  await expect(page.getByRole("radio", { name: "Tanya jawab: 4" })).toBeChecked();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(save).toBeInViewport();
+  await page.screenshot({ path: shots("member-large-mobile"), animations: "disabled" });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  page.once("dialog", (dialog) => void dialog.accept());
+  await page.getByRole("button", { name: /Dewi Anggraini/ }).click();
+  await expect(page.getByRole("heading", { name: "Dewi Anggraini" })).toBeInViewport();
+  expect(await page.getByRole("heading", { name: "Dewi Anggraini" }).evaluate((heading) => heading.getBoundingClientRect().top)).toBeLessThan(120);
 });

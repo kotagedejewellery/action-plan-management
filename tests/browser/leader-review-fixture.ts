@@ -18,10 +18,11 @@ export const leaderResults: LeaderReviewResultsData = {
   participants: [
     { id: "l0", name: names[0], criteria: [4.5, 4, 3.67], average: 4.06, reviewerCount: 3, feedback: ["Angka penjualan jelas dan bersumber.", "Tambahkan rencana tindak lanjut per bulan."] },
     { id: "l1", name: names[1], criteria: [null, null, null], average: null, reviewerCount: 2, feedback: [] },
-    { id: "l2", name: names[2], criteria: [5, 4.5, 4], average: 4.5, reviewerCount: 3, feedback: ["Presentasi paling ringkas."] },
+    { id: "l2", name: names[2], criteria: [5, 4.5, 4], average: 4.5, reviewerCount: 3, feedback: ["=HYPERLINK(\"https://contoh.test\"; \"klik\")", "Presentasi paling ringkas."] },
     { id: "l3", name: names[3], criteria: [null, null, null], average: null, reviewerCount: 0, feedback: [] },
   ],
   progress: leaderMembers.map((member, index) => ({ id: member.id, name: member.name, completed: [3, 2, 3, 0][index], total: 3 })),
+  team: { criteria: [4.75, 4.25, 3.83], average: 4.28, leaderCount: 2 },
 };
 
 export const formerLeader: SafeUser = { id: "l9", name: "Eko Mantan", email: "l9@example.test", role: "user", status: "inactive", divisionId: "exec", sheetName: "sheet_l9", createdAt: timestamp, updatedAt: timestamp };
@@ -42,9 +43,12 @@ export const largeResults: LeaderReviewResultsData = {
     return { id: member.id, name: member.name, criteria, average: scored.length ? Math.round(scored.reduce((sum, score) => sum + score, 0) / scored.length * 100) / 100 : null, reviewerCount, feedback: reviewerCount < 3 ? [] : ["Data penjualan per cabang sudah lengkap.", "Rencana tindak lanjut perlu tenggat yang jelas.", "Jawaban tanya jawab langsung ke inti."].slice(0, index % 4) };
   }),
   progress: largeMembers.map((member, index) => ({ id: member.id, name: member.name, completed: [9, 9, 4, 9, 0, 9, 7, 9, 9, 9][index], total: 9 })),
+  team: { criteria: [3.96, 4.25, 3.81, 3.88, 3.94, 3.85, 3.94], average: 3.95, leaderCount: 8 },
 };
 export const emptyResults: LeaderReviewResultsData = {
   session: leaderSession,
   participants: leaderResults.participants.map((participant) => ({ ...participant, criteria: [null, null, null], average: null, reviewerCount: 0, feedback: [] })),
   progress: leaderResults.progress.map((member) => ({ ...member, completed: 0 })),
+  team: { criteria: [null, null, null], average: null, leaderCount: 0 },
 };
+export const largeForm: LeaderReviewFormData = { session: { id: largeSession.id, title: largeSession.title, criteria: largeSession.criteria }, targets: largeMembers.slice(1).map((member) => ({ id: member.id, name: member.name })) };

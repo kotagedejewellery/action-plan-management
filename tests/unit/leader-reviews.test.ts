@@ -87,6 +87,22 @@ describe("leader review results", () => {
     expect(JSON.stringify(results)).not.toMatch(/Waktu presentasi pas/);
   });
 
+  it("averages the team per criterion over leaders with visible results, rounding once", async () => {
+    const fixture = await reviewed();
+    const submit = (by: string, scores: number[]) => submitLeaderReview(fixture.sessions, fixture.reviews, fixture.users, actor(by), "raker", { revieweeId: "a", scores });
+    await submit("c", [4, 4]);
+    await submit("d", [5, 3]);
+    const results = await leaderReviewResults(fixture.sessions, fixture.reviews, fixture.users, actor("sa"), "raker");
+    // Leader B [3.333, 4] and Leader A [4, 3.667]; Leader C has no reviews and stays out.
+    expect(results.team).toEqual({ criteria: [3.67, 3.83], average: 3.75, leaderCount: 2 });
+  });
+
+  it("has no team average before any leader reaches three reviewers", async () => {
+    const fixture = setup();
+    const results = await leaderReviewResults(fixture.sessions, fixture.reviews, fixture.users, actor("sa"), "raker");
+    expect(results.team).toEqual({ criteria: [null, null], average: null, leaderCount: 0 });
+  });
+
   it("reports how many participants each active member has reviewed", async () => {
     const fixture = await reviewed();
     const results = await leaderReviewResults(fixture.sessions, fixture.reviews, fixture.users, actor("sa"), "raker");
@@ -157,6 +173,17 @@ describe("leader review form", () => {
       { id: "b", name: "Leader B", review: { scores: [4, 5], feedback: "Bagus" } },
       { id: "c", name: "Leader C" },
     ]);
+  });
+
+  it("lists fellow participants in the presentation order set on the session", async () => {
+    const fixture = setup([{ ...openSession, participantIds: ["c", "a", "b"] }]);
+    const form = await leaderReviewForm(fixture.sessions, fixture.reviews, fixture.users, actor("a"));
+    expect(form?.targets.map((target) => target.id)).toEqual(["c", "b"]);
+  });
+
+  it("keeps the presentation order SuperAdmin saves on the session", async () => {
+    const fixture = setup();
+    await expect(updateLeaderReviewSession(fixture.sessions, fixture.reviews, fixture.users, actor("sa"), "raker", { ...openSession, participantIds: ["b", "c", "a"] })).resolves.toMatchObject({ participantIds: ["b", "c", "a"] });
   });
 
   it("returns no form for members of a division without an open session", async () => {

@@ -53,6 +53,8 @@ export async function leaderReviewResults(sessions: LeaderReviewSessionRepositor
   requireLeaderReviewMonitor(actor, session.divisionId);
   const [allUsers, allReviews] = await Promise.all([users.list(), reviews.list()]);
   const current = latestReviews(allReviews, session.id).filter((review) => review.reviewerId !== review.revieweeId && session.participantIds.includes(review.revieweeId));
+  // Raw means of leaders with visible results, so the team average is rounded only once.
+  const visible: { criteria: (number | null)[]; average: number | null }[] = [];
   const participants = allUsers.filter((user) => session.participantIds.includes(user.id)).map((user) => {
     const received = current.filter((review) => review.revieweeId === user.id);
     if (received.length < LEADER_REVIEW_MIN_REVIEWERS) return { id: user.id, name: user.name, criteria: session.criteria.map(() => null), average: null, reviewerCount: received.length, feedback: [] };
@@ -60,6 +62,7 @@ export async function leaderReviewResults(sessions: LeaderReviewSessionRepositor
     const scored = criteria.filter((value): value is number => value !== null);
     // Sorted text, so the order of feedback does not reveal who submitted first.
     const feedback = received.map((review) => review.feedback).filter((text): text is string => Boolean(text)).sort((left, right) => left.localeCompare(right, "id-ID"));
+    visible.push({ criteria, average: mean(scored) });
     return { id: user.id, name: user.name, criteria: criteria.map(round), average: round(mean(scored)), reviewerCount: received.length, feedback };
   }).sort(byName);
   const progress = allUsers.filter((user) => user.role === "user" && user.status === "active" && user.divisionId === session.divisionId).map((user) => ({
@@ -68,7 +71,13 @@ export async function leaderReviewResults(sessions: LeaderReviewSessionRepositor
     completed: current.filter((review) => review.reviewerId === user.id).length,
     total: session.participantIds.filter((id) => id !== user.id).length,
   })).sort(byName);
-  return { session, participants, progress };
+  const numbers = (values: (number | null)[]) => values.filter((value): value is number => value !== null);
+  const team = {
+    criteria: session.criteria.map((_, index) => round(mean(numbers(visible.map((leader) => leader.criteria[index]))))),
+    average: round(mean(numbers(visible.map((leader) => leader.average)))),
+    leaderCount: visible.length,
+  };
+  return { session, participants, progress, team };
 }
 
 async function validSessionFields(users: UserRepository, divisionId: string, input: Pick<LeaderReviewSession, "title" | "criteria" | "participantIds">, existingParticipantIds: string[] = []) {
@@ -114,7 +123,9 @@ export async function leaderReviewForm(sessions: LeaderReviewSessionRepository, 
   if (!session) return null;
   const [allUsers, allReviews] = await Promise.all([users.list(), reviews.list()]);
   const mine = latestReviews(allReviews, session.id).filter((review) => review.reviewerId === actor.id);
-  const targets = allUsers.filter((user) => user.id !== actor.id && session.participantIds.includes(user.id) && user.status === "active" && user.divisionId === session.divisionId).sort(byName).map((user) => {
+  const targets = allUsers.filter((user) => user.id !== actor.id && session.participantIds.includes(user.id) && user.status === "active" && user.divisionId === session.divisionId)
+    // Presentation order as arranged by SuperAdmin on the session.
+    .sort((left, right) => session.participantIds.indexOf(left.id) - session.participantIds.indexOf(right.id)).map((user) => {
     const review = mine.find((item) => item.revieweeId === user.id);
     return review ? { id: user.id, name: user.name, review: { scores: review.scores, feedback: review.feedback } } : { id: user.id, name: user.name };
   });
